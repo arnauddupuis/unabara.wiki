@@ -9,7 +9,7 @@ Unabara is a powerful tool for creating dive computer-style telemetry overlays f
 ## Installation
 
 1. Download the appropriate installation package for your operating system:
-   - **Windows**: Download and run the `.exe` installer
+   - **Windows**: Download the `.zip` archive, extract it, and run `unabara.exe`
    - **macOS**: Download the `.dmg` file, open it, and drag the Unabara app to your Applications folder
    - **Linux**: Install the Flatpak package or build from source following the instructions in the README
 

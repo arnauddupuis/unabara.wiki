@@ -49,8 +49,8 @@ Unabara is a specialized tool designed for scuba divers and underwater videograp
 
 #### Windows
 
-1. Download the latest Windows installer from the [releases page](https://github.com/arnauddupuis/unabara/releases)
-2. Run the installer and follow the on-screen instructions
+1. Download the latest Windows zip archive from the [releases page](https://github.com/arnauddupuis/unabara/releases)
+2. Extract the archive and run `unabara.exe`
 3. Optional: Install FFmpeg to enable direct video export
 
 #### macOS
