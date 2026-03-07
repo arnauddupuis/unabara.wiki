@@ -39,38 +39,45 @@ You can:
 
 ### 3. Customize the Overlay
 
-1. Open the **Settings** dialog from the toolbar
-2. Select which data elements to display:
-   - Depth
-   - Temperature
-   - Time
-   - No Decompression Limit (NDL)
-   - Tank Pressure
-3. Click **OK** to apply your changes
+1. Click the **Overlay Editor** button in the toolbar to open the editor panel
+2. The editor appears on the right side of the window with an **interactive preview** at the top showing your overlay cells on the template background
+3. Choose a template from the **Template** dropdown, or load a custom template using the **Load Template** button
+4. Toggle which data elements to display using the checkboxes under **Display Options** and **CCR Settings**:
+   - Depth, Temperature, Time, NDL, Tank Pressure
+   - CCR Cell 1/2/3 PO2, Composite PO2 (for rebreather dives)
+5. **Drag and drop** cells in the interactive preview to reposition them
+6. Customize fonts and colors in the **Text Settings** section
+7. Optionally save your layout as a template using **Save Template**
 
-![Settings dialog](medias/settings-screenshot.png)
+![Overlay Editor](medias/overlay-editor-screenshot.png)
 
-### 4. Export Overlay Images
+### 4. Export Overlays
 
 1. Click the **Export** button in the toolbar
-2. Choose whether to export the full dive or just the visible range
-3. Set the frame rate (default is 10 fps)
-4. Click **Export**
-5. The overlay images will be saved to a folder named with the dive's date, time, and name
+2. Choose the export format:
+   - **Images**: Export as a PNG image sequence with transparency
+   - **Video**: Export directly to a video file (requires FFmpeg)
+3. Select the export range (full dive, visible range, or video duration)
+4. Set the frame rate and quality options
+5. Click **Export**
 
 ![Export dialog](medias/export-screenshot.png)
 
 ### 5. Use the Overlays in Your Video Editor
 
-1. Import the generated image sequence into your video editing software
+1. Import the generated image sequence or video file into your video editing software
 2. Align the overlay with your dive footage
 3. Set the overlay track's blend mode to "Normal" or "Screen" to preserve transparency
 
 ## Pro Tips
 
+- Use the bundled templates as a starting point and customize them to match your dive computer
 - Higher frame rates (e.g., 30fps) produce smoother overlays but generate more files
 - The timeline shows you the maximum depth, which helps with synchronizing your footage
 - You can export only a specific range if you don't need the entire dive
+- Enable **Snap to Grid** in the editor for precise cell alignment
+- Use **per-cell font and color** customization to highlight important data (e.g., make depth stand out with a larger font)
+- For CCR dives, enable the PO2 cell displays under CCR Settings
 
 ## Next Steps
 
