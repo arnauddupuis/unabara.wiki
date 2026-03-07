@@ -81,7 +81,7 @@ You can:
 
 ## Next Steps
 
-For more detailed information on all of Unabara's features, please refer to the [Unabara User Manual](user-manual.md).
+For more detailed information on all of Unabara's features, please refer to the [Unabara User Manual](user-manual).
 
 ## Getting Help
 
