@@ -245,6 +245,8 @@ Unabara ships with several built-in templates:
 
 #### Creating Your Own Templates
 
+For a detailed step-by-step walkthrough, see the [Creating Custom Templates](creating-custom-templates) tutorial. Here's a quick summary:
+
 1. Start with a bundled template or reset the layout
 2. Optionally change the background image to your own design
 3. Drag cells to your desired positions in the interactive preview

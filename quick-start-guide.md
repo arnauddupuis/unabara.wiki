@@ -47,7 +47,7 @@ You can:
    - CCR Cell 1/2/3 PO2, Composite PO2 (for rebreather dives)
 5. **Drag and drop** cells in the interactive preview to reposition them
 6. Customize fonts and colors in the **Text Settings** section
-7. Optionally save your layout as a template using **Save Template**
+7. Optionally save your layout as a template using **Save Template** (see the [Creating Custom Templates](creating-custom-templates) tutorial for a detailed walkthrough)
 
 ![Overlay Editor](medias/overlay-editor-screenshot.png)
 
