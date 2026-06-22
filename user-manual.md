@@ -9,22 +9,26 @@
 5. [Working with the Timeline](#working-with-the-timeline)
 6. [Video Integration](#video-integration)
 7. [Overlay Customization](#overlay-customization)
-8. [Exporting Overlays](#exporting-overlays)
-9. [Advanced Features](#advanced-features)
-10. [Troubleshooting](#troubleshooting)
-11. [Appendix](#appendix)
+8. [Dive Profile](#dive-profile)
+9. [Exporting Overlays](#exporting-overlays)
+10. [Advanced Features](#advanced-features)
+11. [Troubleshooting](#troubleshooting)
+12. [Appendix](#appendix)
 
 ## Introduction
 
-Unabara is a specialized tool designed for scuba divers and underwater videographers who want to add professional telemetry overlays to their diving footage. Named after the Japanese word for "the ocean" (海原), Unabara extracts data from Subsurface dive logs and generates customizable, transparent overlays that display important dive metrics like depth, temperature, time, NDL, tank pressure, and CCR PO2 values.
+Unabara is a specialized tool designed for scuba divers and underwater videographers who want to add professional telemetry overlays to their diving footage. Named after the Japanese word for "the ocean" (海原), Unabara extracts data from Subsurface and UDDF dive logs and generates customizable, transparent overlays that display important dive metrics like depth, temperature, time, NDL, tank pressure, and CCR PO2 values.
 
 ### Key Features
 
-- Import dive data from Subsurface XML/SSRF log files
+- Import dive data from Subsurface XML/SSRF and UDDF log files
 - Interactive timeline for navigating dive profiles
-- Video import and synchronization with dive data
+- Video import with a fully graphical sync workflow (the timeline cursor follows the video)
+- Per-camera sync profiles that remember a camera's clock offset for future dives
+- Dive Profile graphic — a customizable depth-over-time curve, exportable as its own overlay
 - Drag-and-drop overlay editor with cell-based layout
-- Per-cell font and color customization
+- Per-cell font and color customization, with optional (per-cell or global) data labels
+- Undo/redo for template-editor changes (Ctrl+Z / Ctrl+Y)
 - Template system with bundled and user-created templates (`.utp` format)
 - CCR (rebreather) support with PO2 cell displays
 - Image sequence export with transparency
@@ -88,15 +92,24 @@ The application window is divided into several key areas:
 
 1. **Toolbar** - Contains the main action buttons:
    - **Import** (dropdown menu): Import Dive Log, Import Video
-   - **Export**: Opens the export dialog
+   - **Export**: Opens the export dialog for the active tab. The label and target change with the tab —
+     **Export Overlay** on the Dive Computer Overlay tab, **Export Profile** on the Dive Profile tab
+     (disabled on the Video Preview tab)
    - **Overlay Editor**: Toggle button to show/hide the editor panel
+   - **Edit** (dropdown menu): **Undo** and **Redo** for template-editor changes (also available via
+     Ctrl+Z / Ctrl+Y)
    - Active dive name displayed in the center
 
-2. **Main Preview Area** (left) - Displays the C++ rendered preview of the current overlay at full template resolution, scaled to fit the panel
+2. **Content Tabs** - The main area is organized into three tabs, all sharing the same timeline below:
+   - **Dive Computer Overlay** - The cell-based telemetry overlay (depth, temperature, pressure, etc.)
+   - **Dive Profile** - A customizable depth-over-time profile graphic (see [Dive Profile](#dive-profile))
+   - **Video Preview** - Play your imported footage and sync it with the dive (see [Video Integration](#video-integration))
 
-3. **Overlay Editor Panel** (right, when open) - Contains the interactive preview, template management, text settings, display options, and all overlay customization controls
+3. **Main Preview Area** (left) - Displays the C++ rendered preview of the active tab's overlay at full template resolution, scaled to fit the panel
 
-4. **Timeline** (bottom) - Shows the dive profile and allows navigation through the dive
+4. **Overlay Editor Panel** (right, when open) - Contains the interactive preview, template management, text settings, display options, and all customization controls for the active tab (the dive computer overlay or the dive profile)
+
+5. **Timeline** (bottom) - Shows the dive profile and allows navigation through the dive
    - Depth profile graph
    - Current time indicator
    - Video duration indicator (when a video is imported)
@@ -105,12 +118,13 @@ The application window is divided into several key areas:
 
 ## Importing Dive Data
 
-Unabara works with dive log files exported from Subsurface, a popular open-source dive log application.
+Unabara works with dive log files exported from Subsurface (a popular open-source dive log application) as well as the open UDDF interchange format supported by many dive computers and applications.
 
 ### Supported Formats
 
 - Subsurface XML (.xml)
 - Subsurface SSRF (.ssrf)
+- UDDF (.uddf)
 
 ### Import Process
 
@@ -194,6 +208,37 @@ After importing video footage, you'll see an orange rectangle on the timeline re
 2. Fine-tune the position using the **Video Offset** spinbox in the timeline toolbar
 3. Preview the alignment by clicking through the timeline to see if depth data matches the video contents
 
+### Video Preview Tab (Graphical Sync)
+
+The **Video Preview** tab provides an easier, fully graphical way to synchronize your footage. Instead of guessing an offset, you line the video up visually against your dive computer.
+
+![Video Preview and sync](medias/video-import-screenshot.png)
+
+**Player controls:**
+
+- **Play / Pause** - Start and stop playback
+- **Seek slider** - Scrub through the video; the current and total time are shown as MM:SS
+- **Dive Computer / Profile** toggles - Choose which overlay is drawn on top of the video while you preview
+
+As the video plays, the **red timeline cursor follows the current video frame's dive time**, so the timeline and the video stay in lock-step.
+
+**To synchronize:**
+
+1. **Pause** when your dive computer is clearly visible in the footage
+2. Drag the video band on the timeline, or use the **-1s** / **+1s** nudge buttons, until the overlay's data matches the values shown on your computer
+3. For fine or known values, type directly into the **Dive time at this frame:** field (format `MM:SS`, e.g. `12:15`) — Unabara recomputes the offset so that the current frame maps to that dive time
+
+The on-screen instructions summarize this: *"Pause when your dive computer is clearly visible, then drag the video band on the timeline (or nudge below) until the overlay's data matches the display on your computer. The red cursor follows the video."*
+
+### Camera Sync Profiles
+
+Camera and dive-computer clocks are rarely in sync, but a given camera's offset is consistent. Once you've aligned a video, you can save that relationship and reuse it:
+
+- **Save Camera Profile** - Give the camera a name (e.g. "GoPro Hero 12") and Unabara stores its clock offset. This is available when the video's creation time could be read from the file.
+- **Apply Saved Camera Profile** - For a new video from a saved camera, pick its profile to get a **suggested offset** automatically, then apply it. Future dives shot with the same camera sync with little or no manual adjustment.
+
+> Camera profiles rely on the video file's creation timestamp. If that metadata is missing, Unabara shows a notice and profiles cannot be saved or applied for that file — use the graphical sync above instead.
+
 ### Video Synchronization Tips
 
 - Look for recognizable events in your dive profile, such as:
@@ -269,8 +314,9 @@ Customize the appearance of text displayed in overlay cells.
 - **Font Size**: Adjust text size (8-72pt) using the spinbox
 - **Color**: Click the color swatch to open a color picker
 - **Reset Color** (per-cell): When a cell is selected and has a custom color, click to reset it to the global color
+- **Show label**: Toggle whether the text label (e.g. "DEPTH", "TEMPERATURE", "TIME") is drawn above each data value. Use the **↺** button next to it to reset a selected cell's label setting back to the global value.
 
-**Per-cell vs. Global settings**: When no cell is selected, font and color changes apply to all cells globally. When a specific cell is selected, changes apply only to that cell, creating a per-cell override. Per-cell overrides can be reset back to the global setting using the reset buttons.
+**Per-cell vs. Global settings**: When no cell is selected, font, color, and label changes apply to all cells globally. When a specific cell is selected, changes apply only to that cell, creating a per-cell override. Per-cell overrides can be reset back to the global setting using the reset buttons.
 
 ### Display Options
 
@@ -307,9 +353,65 @@ The application has two preview areas that render overlays:
 
 The two previews may look slightly different due to panel size differences. This is expected — the exported overlay will match the template resolution exactly.
 
+## Dive Profile
+
+In addition to the dive computer overlay, Unabara can generate a **Dive Profile** graphic: a depth-over-time curve showing how the dive unfolded, with a position indicator that moves along the curve to mark the current point in time. It can be composited alongside (or instead of) the telemetry overlay.
+
+Switch to the **Dive Profile** tab in the main area to view it. With the **Overlay Editor** open, the profile's appearance settings are available, grouped as follows:
+
+![Dive Profile settings](medias/settings-dive-profile-screenshot.png)
+
+### Background
+
+- **Color** - Background fill color (color picker)
+- **Opacity** - Background transparency (0-100%)
+
+### Depth Curve
+
+- **Color** - Color of the depth-over-time line
+
+### Deco Zone
+
+Optional shading that highlights decompression portions of the dive.
+
+- **Color** - Deco-zone shading color
+- **Opacity** - Deco-zone shading transparency (0-100%)
+
+### Indicator
+
+The marker that tracks the current position on the curve.
+
+- **Color** - Indicator color
+- **Mode** - **Static** (a fixed dot) or **Pulsing** (an animated dot)
+- **Radius (px)** - Indicator size (1-64 px)
+- **Pulse period (ms)** - Animation speed when Mode is set to Pulsing (200-10000 ms)
+
+### Output Resolution
+
+- **Width (px)** - Output width (default 1920)
+- **Height (px)** - Output height (default 400)
+
+### Grid
+
+An optional reference grid behind the curve.
+
+- **Enable grid** - Show or hide the grid (enables the controls below)
+- **Depth interval** - Spacing of depth grid lines (in m or ft, per the selected unit system)
+- **Time interval** - Spacing of time grid lines (in seconds)
+- **Color** - Grid line color
+- **Opacity** - Grid transparency (0-100%)
+- **Line width (px)** - Grid line thickness (1-8 px)
+- **Show axis labels** - Show or hide the depth/time labels along the axes
+
+### Exporting the Dive Profile
+
+With the **Dive Profile** tab active, the toolbar Export button reads **Export Profile** and exports the profile graphic — as an image sequence or a video — using the same dialog and ranges as the overlay export (see [Exporting Overlays](#exporting-overlays)).
+
+![Export Dive Profile](medias/export-dive-profile-screenshot.png)
+
 ## Exporting Overlays
 
-Unabara offers two ways to export your dive telemetry overlays.
+Unabara offers two ways to export your dive telemetry overlays. The export always targets the **active tab** — the dive computer overlay (**Export Overlay**) or the dive profile (**Export Profile**) — so switch to the tab you want before exporting.
 
 ### Image Sequence Export
 
@@ -369,6 +471,14 @@ If FFmpeg is installed, you can export directly to a video file:
 
 ## Advanced Features
 
+### Undo/Redo
+
+The template editor keeps a full edit history. Use **Undo** and **Redo** from the toolbar's **Edit** menu, or the keyboard shortcuts **Ctrl+Z** / **Ctrl+Y** (⌘Z / ⌘⇧Z on macOS), to step back and forward through your changes. Undo covers template-editor edits — cell positions, fonts, colors, sizes, label and visibility toggles, and background/opacity changes. Loading a different template or switching dives starts a fresh history.
+
+### Camera Sync Profiles
+
+Unabara can remember a camera's clock offset so videos from the same camera sync automatically. After aligning a video on the **Video Preview** tab, use **Save Camera Profile** to name and store the offset; for later videos, **Apply Saved Camera Profile** suggests the matching offset. See [Video Integration](#video-integration) for details.
+
 ### Multi-Tank Support
 
 Unabara can display pressure and gas information for multiple tanks used during a dive:
@@ -409,9 +519,9 @@ The template system allows you to save and share overlay layouts:
 
 #### "Failed to import dive log"
 
-- Check that the file is a valid Subsurface XML or SSRF format
+- Check that the file is a valid Subsurface XML/SSRF or UDDF (.uddf) format
 - Ensure the file isn't corrupted
-- Try exporting a new file from Subsurface
+- Try exporting a new file from Subsurface (or re-exporting the UDDF from your dive application)
 
 #### "Cannot find FFmpeg"
 
