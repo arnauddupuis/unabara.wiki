@@ -123,6 +123,8 @@ For even more precision:
 
 If two cells overlap, they display a **red border** as a warning. While overlapping cells are allowed, they may make your overlay harder to read.
 
+![Overlap Detection](medias/tuto-overlap-detection.png)
+
 ## Step 6: Customize Text Appearance
 
 The **Text Settings** section lets you control fonts and colors for your data cells. It works in two modes:
