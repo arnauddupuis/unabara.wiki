@@ -2,7 +2,7 @@
 
 ## Overview
 
-Unabara is a powerful tool for creating dive computer-style telemetry overlays for your scuba diving videos. It extracts data from Subsurface (XML/SSRF) and UDDF dive logs, displays this information on a timeline, and generates transparent overlay images that can be composited with your diving footage.
+Unabara is a powerful tool for creating dive computer-style telemetry overlays for your scuba diving videos. It extracts data from Subsurface (XML/SSRF), UDDF and FIT dive logs (Garmin and Suunto dive computers), displays this information on a timeline, and generates transparent overlay images that can be composited with your diving footage.
 
 ![Unabara main interface](medias/main-interface-screenshot.png)
 
@@ -21,7 +21,7 @@ Getting started with Unabara is quick and easy. Just follow these simple steps:
 
 1. Click the **Import** button in the toolbar
 2. Select **Import Dive Log** from the dropdown menu
-3. Navigate to your dive log file (Subsurface `.xml` / `.ssrf`, or UDDF `.uddf` format)
+3. Navigate to your dive log file (Subsurface `.xml` / `.ssrf`, UDDF `.uddf`, or Garmin/Suunto `.fit` format)
 4. Select the file and click **Open**
 
 ![Import dive log](medias/import-screenshot.png)
@@ -32,29 +32,29 @@ After importing, you'll see:
 - A **timeline** showing your dive profile at the bottom of the screen
 - A **preview** of the overlay in the main area
 
-The main area is organized into three tabs: **Dive Computer Overlay** (the telemetry overlay),
-**Dive Profile** (a depth-over-time profile graphic), and **Video Preview** (play and sync your
-footage). The timeline at the bottom is shared across all tabs.
+The main area is organized into four tabs: **Dive Computer Overlay** (the telemetry overlay),
+**Dive Profile** (a depth-over-time profile graphic), **Video Preview** (play and sync your
+footage), and **Settings** (units, template directory, export defaults, camera profiles). The
+timeline at the bottom is shared across the first three tabs.
 
 You can:
-- **Zoom** in/out of the timeline using the zoom buttons or mouse wheel
+- **Zoom** in/out of the timeline using the zoom buttons or mouse wheel — the zoomed range is also what "Export only visible time range" exports
 - **Pan** left/right by clicking and dragging the timeline
 - **Select different points** in the dive by clicking on the timeline
+- **Collapse** the timeline from the chevron in its header when you want more room
 
 ### 3. Customize the Overlay
 
-1. Click the **Overlay Editor** button in the toolbar to open the editor panel
-2. The editor appears on the right side of the window with an **interactive preview** at the top showing your overlay cells on the template background
-3. Choose a template from the **Template** dropdown, or load a custom template using the **Load Template** button
-4. Toggle which data elements to display using the checkboxes under **Display Options** and **CCR Settings**:
-   - Depth, Temperature, Time, NDL, Tank Pressure
-   - CCR Cell 1/2/3 PO2, Composite PO2 (for rebreather dives)
-5. **Drag and drop** cells in the interactive preview to reposition them
-6. Customize fonts and colors in the **Text Settings** section, and toggle **Show label** to display or
-   hide the text label (e.g. "DEPTH") above each value — globally, or per selected cell
-7. Made a mistake? Use **Undo/Redo** (Ctrl+Z / Ctrl+Y, or the **Edit** menu in the toolbar) to step back
+The Dive Computer Overlay tab is one large canvas with an **Edit / Render** toggle at its top left, and an inspector sidebar of collapsible sections on the right.
+
+1. Choose a template: open the sidebar's **Template** section and pick one from the **Template** dropdown (23 are bundled, from dive-computer faces to [HUD and social-media designs](bundled-hud-templates))
+2. Toggle which data appears using the checkboxes in the **Cells** section — depth, temperature, dive time, gas, CNS, mean/max depth, NDL/TTS, deco stop depth and time, tank pressure, and CCR PO2 cells. Checking a cell the template doesn't have creates it at the center of the canvas.
+3. In **Edit** mode, **drag** cells into place (snap-to-grid and alignment guides help) and **resize** them with the corner handles
+4. Customize fonts, the **label** and **data** colors, and **text shadows** in the **Text** section — globally, or per selected cell
+5. Switch to **Render** mode to see the exact pixels your export will produce
+6. Made a mistake? Use **Undo/Redo** (Ctrl+Z / Ctrl+Y, or the **Edit** menu in the toolbar) to step back
    and forward through your changes
-8. Optionally save your layout as a template using **Save Template** (see the [Creating Custom Templates](creating-custom-templates) tutorial for a detailed walkthrough)
+7. Optionally save your layout as a template using **Save Template** (see the [Creating Custom Templates](creating-custom-templates) tutorial for a detailed walkthrough)
 
 ![Overlay Editor](medias/settings-screenshot.png)
 
@@ -64,8 +64,9 @@ Switch to the **Dive Profile** tab to generate a depth-over-time profile graphic
 alongside (or instead of) the dive computer overlay.
 
 1. Click the **Dive Profile** tab in the main area
-2. Open the **Overlay Editor** to access the profile's appearance settings (depth curve, indicator,
-   optional deco-zone shading, grid, and output dimensions)
+2. The sidebar on the right holds the profile's appearance settings (depth curve color and thickness,
+   indicator, optional deco-zone shading, grid, and output dimensions) — or apply the overlay
+   template's color scheme from the **Template Colors** section so the profile matches the overlay
 3. The profile is exported the same way as the overlay — see below (the Export button reads **Export
    Profile** while this tab is active)
 
@@ -92,9 +93,10 @@ If you import a video, the **Video Preview** tab lets you align it with your div
 3. Choose the export format:
    - **Images**: Export as a PNG image sequence with transparency
    - **Video**: Export directly to a video file (requires FFmpeg)
-4. Select the export range (full dive, visible range, or video duration)
+4. Select the export range — full dive, visible range, or video duration (each option shows the exact
+   times it covers)
 5. Set the frame rate and quality options
-6. Click **Export**
+6. Click **Export** — a toast confirms the result, with an **Open folder** shortcut
 
 **Video import:**
 
@@ -112,17 +114,18 @@ If you import a video, the **Video Preview** tab lets you align it with your div
 
 ## Pro Tips
 
-- Use the bundled templates as a starting point and customize them to match your dive computer
+- Use the bundled templates as a starting point and customize them to match your dive computer — for vertical video (Shorts/TikTok/Reels), start from the [Social templates](bundled-hud-templates)
 - Higher frame rates (e.g., 30fps) produce smoother overlays but generate more files
 - The timeline shows you the maximum depth, which helps with synchronizing your footage
-- You can export only a specific range if you don't need the entire dive
-- Enable **Snap to Grid** in the editor for precise cell alignment
-- Use **per-cell font and color** customization to highlight important data (e.g., make depth stand out with a larger font)
+- You can export only a specific range if you don't need the entire dive — zoom the timeline and pick "visible range"
+- Enable **Snap to grid** above the canvas for precise cell alignment
+- Use **per-cell font, color and shadow** customization to highlight important data (e.g., make depth stand out with a larger font)
+- A **text shadow** (especially the outline style) keeps values readable over bright or busy water
 - Toggle **Show label** off for a cleaner, value-only overlay — globally or per cell
 - Don't be afraid to experiment: **Undo/Redo** (Ctrl+Z / Ctrl+Y) lets you revert any editor change
-- For CCR dives, enable the PO2 cell displays under CCR Settings
+- For CCR dives, enable the PO2 cells in the **Cells** section (under CCR)
 - Use the **Video Preview** tab for the easiest, fully graphical video sync — the red cursor follows the video so you just line it up with your dive computer
-- Save a **camera profile** once per camera and future dives shot on it will sync automatically
+- Save a **camera profile** once per camera and future dives shot on it will sync automatically (manage saved profiles in the **Settings** tab)
 - If you use multiple dive computers with the same camera (e.g., a Petrel for your CCR dive and a Perdix for OC), add the dive computer name to the **camera profile** (as the time drift with the camera will probably be different from one computer to the other)
 
 ## Next Steps
@@ -132,6 +135,6 @@ For more detailed information on all of Unabara's features, please refer to the 
 ## Getting Help
 
 If you encounter any issues or have questions, please:
-- Check the [Frequently Asked Questions](FAQ.md)
+- Check the [Troubleshooting section](user-manual#troubleshooting) of the User Manual
 - Visit the [GitHub repository](https://github.com/arnauddupuis/unabara)
 - Submit an issue on GitHub if you encounter a bug
