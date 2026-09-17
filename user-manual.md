@@ -59,6 +59,11 @@ Unabara is a specialized tool designed for scuba divers and underwater videograp
 2. Extract the archive and run `unabara.exe`
 3. Optional: Install FFmpeg to enable direct video export
 
+If you want to install FFmpeg:
+1. It is recommended to install FFmpeg from [FFmpeg website](https://ffmpeg.org/download.html) ([Direct download link](https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl-shared.zip))
+2. Alternatively you can use the [Chocolatey package manager](https://github.com/chocolatey/choco/releases) to install FFmpeg. Once Chocolatey is installed on your windows, open a command prompt as administrator and run: `choco install ffmpeg`
+
+
 #### macOS
 
 1. Download the latest macOS DMG file from the [releases page](https://github.com/arnauddupuis/unabara/releases)
