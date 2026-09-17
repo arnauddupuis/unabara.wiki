@@ -104,6 +104,8 @@ Select a cell and use its **eight handles** (corners and edges) to resize it. By
 
 Numbers change width as they change value (9.9 → 10.1), and a growing cell can visibly shift your layout. The **Layout** section's **alignment anchors** control which point of the cell stays put: anchor a cell's **center** and it grows symmetrically in place; anchor its **right** edge and it grows leftward — ideal for right-aligned columns. Pick anchors that match your design and the overlay stays rock steady during playback.
 
+![Layout section — anchors and auto-size](medias/tuto-template-layout-section.png)
+
 ### Using Alignment Guides
 
 As you drag a cell, alignment guides appear automatically to help you line things up:

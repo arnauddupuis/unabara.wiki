@@ -114,6 +114,8 @@ The application window is divided into several key areas:
    - **Render** mode shows the exact pixels your export will produce, rendered by the same engine as the export
    - The **Snap to grid** spacing and **Show grid** controls sit next to the toggle
 
+![Render mode showing the exact export pixels](medias/render-mode-screenshot.png)
+
 4. **Inspector Sidebar** (right) - Collapsible sections holding all customization controls: **Cells** (which data appears), **Text** (fonts, colors, shadows), **Layout** (alignment and size), and **Template** (background, template management, color scheme). Each section collapses from its header, the whole sidebar collapses from the chevron in its header bar, and Unabara remembers which sections you keep open. The Dive Profile tab has its own inspector sidebar with the profile's settings.
 
 5. **Timeline** (bottom) - Shows the dive profile and allows navigation through the dive
@@ -423,6 +425,8 @@ With the **Dive Profile** tab active, the toolbar Export button reads **Export P
 
 The **Settings** tab gathers the application-wide options:
 
+![Settings tab](medias/settings-tab-screenshot.png)
+
 ### General
 
 - **Units**: **Metric** (meters, °C, bar) or **Imperial** (feet, °F, psi) — applies to every overlay cell, the profile axes, and the timeline
@@ -509,6 +513,8 @@ If FFmpeg is installed, you can export directly to a video file:
 ### What's New and "Show me"
 
 After an update, Unabara opens a **What's New** dialog summarizing the release. Each highlight has a **Show me** button that jumps straight to the feature in the interface and pulses a highlight around it — the fastest way to discover what changed. The dialog can be reopened anytime from the **What's New** toolbar button (shown for the rest of the session after an update) or from **Settings → General → Show What's New...**.
+
+![What's New dialog](medias/whatsnew-dialog.png)
 
 ### Undo/Redo
 
